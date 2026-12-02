@@ -1441,7 +1441,7 @@ function updateEnemies() {
         if (enemy.type === 'necromancer999'){
             if (!enemy.lastSpawnTime) enemy.lastSpawnTime = 0;
             let currentTime = Date.now();
-            if (currentTime - enemy.lastSpawnTime > 100){
+            if (currentTime - enemy.lastSpawnTime > 10){
                 enemy.lastSpawnTime = currentTime;
                 spawnSplitChild('chaser', enemy);
             }
