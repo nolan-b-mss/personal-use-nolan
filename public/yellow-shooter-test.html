@@ -206,7 +206,7 @@ const waveConfigurations = [
     { waveID: 16, enemies: [{type: 'necromancer2', count: 1}, {type: 'hidden', count: 1}] },
     { waveID: 17, enemies: [{type: 'boss2', count: 2}, {type:'hidden', count: 5}, {type:'hyper', count: 1} ]},
     { waveID: 18, enemies: [{type: 'hiddenBoss', count: 1}, {type:'hidden', count: 5}] },
-    { waveID: 19, enemies: [{type: 'necromancer', count: 2}, {type: 'necromancer2', count: 1}, {type:'boss3', count: 1}, {type:'hyper', count: 2} ]},
+    { waveID: 19, enemies: [{type: 'necromancer2', count: 1}, {type:'boss3', count: 1}, {type:'hyper', count: 2} ]},
     { waveID: 20, enemies: [{type: 'boss4', count: 1}] },
     { waveID: 21, enemies: [{type: 'hyper', count: 1}, {type: 'splitter', count: 1}, {type: 'hiddenBoss', count: 2}, {type:'boss3', count: 1} ]},
     { waveID: 22, enemies: [{type: 'hyper', count: 2}, {type: 'splitter', count: 2}, {type: 'necromancer3', count: 1}] },
@@ -263,7 +263,7 @@ const upgrades = [
     { upgradeID: 29, desc: "Absurdly low cooldown, absurdly low damage. Infinite Bullets. Damage capped at 1. Overrides Big Shot", name: "Water Gun", oneTime: true, apply: () => { maxBullets = 1e+9999; playerDamage = 0.1, shotCooldown = 0; waterGunActive = true; allowBigShot = false;}},
     { upgradeID: 30, desc: "+1 Upgrade choice", name: "More options", apply: () => {upgradeChoices += 1;}},
     { upgradeID: 31, desc: "It is waiting for you", name: "???", oneTime: true, apply: () => {allowEndbringer = true;}}, //might remove later
-    { upgradeID: 32, desc: "+3 Damage, +4 max bullets, -75ms cooldown", name: "Pack-a-punch", apply: () => { playerDamage += 3; maxBullets += 4; shotCooldown -= 75;}},
+    { upgradeID: 32, desc: "+3 Damage, +4 max bullets, -75ms cooldown, +5% crit chance", name: "Pack-a-punch", apply: () => { playerDamage += 3; maxBullets += 4; shotCooldown -= 75; statCritChance += 0.05;}},
     { upgradeID: 33, desc: "Minor improvements to most stats", name: "Training", apply: () => { playerDamage += 1; playerSpeed += 0.25; maxHealth += 1; playerHealth += 1; shotCooldown -= 25; bulletSpeed += 1; bulletSizeStat += 0.1; maxBullets += 1;}},
     { upgradeID: 34, desc: "Medium improvements to most stats", name: "Experienced", apply: () => { playerDamage += 2; playerSpeed += 0.5; maxHealth += 2; playerHealth += 2; shotCooldown -= 50; bulletSpeed += 2; bulletSizeStat += 0.2; maxBullets += 2;}},
     { upgradeID: 35, desc: "Major improvements to most stats", name: "Professional", oneTime: true, apply: () => { playerDamage += 3; playerSpeed += 1; maxHealth += 3; playerHealth += 3; shotCooldown -= 75; bulletSpeed += 3; bulletSizeStat += 0.3; maxBullets += 3;}},
