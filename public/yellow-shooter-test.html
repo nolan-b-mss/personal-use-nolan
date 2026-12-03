@@ -1431,7 +1431,7 @@ function updateEnemies() {
         if (enemy.type === 'necromancer'){
             if (!enemy.lastSpawnTime) enemy.lastSpawnTime = 0;
             let currentTime = Date.now();
-            if (currentTime - enemy.lastSpawnTime > 2000){
+            if (currentTime - enemy.lastSpawnTime > 7500){
                 enemy.lastSpawnTime = currentTime;
                 spawnSplitChild('chaser', enemy);
             }
@@ -1439,7 +1439,7 @@ function updateEnemies() {
         if (enemy.type === 'necromancer2'){
             if (!enemy.lastSpawnTime) enemy.lastSpawnTime = 0;
             let currentTime = Date.now();
-            if (currentTime - enemy.lastSpawnTime > 3000){
+            if (currentTime - enemy.lastSpawnTime > 7500){
                 enemy.lastSpawnTime = currentTime;
                 spawnSplitChild('strong', enemy);
             }
@@ -1447,7 +1447,7 @@ function updateEnemies() {
         if (enemy.type === 'necromancer3'){
             if (!enemy.lastSpawnTime) enemy.lastSpawnTime = 0;
             let currentTime = Date.now();
-            if (currentTime - enemy.lastSpawnTime > 4000){
+            if (currentTime - enemy.lastSpawnTime > 9000){
                 let randomSpawn = Math.floor(Math.random() * 11);
                 enemy.lastSpawnTime = currentTime;
                 if (randomSpawn <= 3){spawnSplitChild('strong', enemy);}
@@ -1475,7 +1475,7 @@ function updateEnemies() {
         if (enemy.type === 'summoner'){
             if (!enemy.lastSpawnTime) enemy.lastSpawnTime = 0;
             let currentTime = Date.now();
-            if (currentTime - enemy.lastSpawnTime > 5000){
+            if (currentTime - enemy.lastSpawnTime > 7500){
                 enemy.lastSpawnTime = currentTime;
                 spawnSplitChild('boss1', enemy);
                 spawnSplitChild('boss1', enemy);
