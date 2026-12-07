@@ -806,7 +806,7 @@ function triggerUpgradesMenu(){
     container.style.display = 'flex';
     container.style.gap = '20px';
 
-    let reroll = document.createElement('div');
+    let reroll = document.createElement('button');
         
         reroll.style.display = 'flex';
         reroll.style.flexDirection = 'column';
@@ -820,6 +820,7 @@ function triggerUpgradesMenu(){
         reroll.style.fontFamily = "'DeterminationMono', monospace";
         reroll.style.cursor = 'pointer';
         reroll.style.lineHeight = '1.5';
+        reroll.style.marginTop = '30px';
 
         let rerollHeader = document.createElement('div');
         rerollHeader.innerText = `Reroll`
@@ -924,6 +925,7 @@ function triggerUpgradesMenu(){
         };
 
         container.appendChild(card);
+        container.appendChild(reroll);
     });
 
     overlay.appendChild(container);
@@ -1565,6 +1567,7 @@ function updateEnemies() {
         if (!soundMuted){waveDoneSound.play();}
         
         if (currentWaveIndex % 5 === 0) {
+            rerollAmount += 1;
             triggerUpgradesMenu();
         } else if (currentWaveIndex < waveConfigurations.length) {
             setTimeout(() => spawnWave(currentWaveIndex), 1000);
