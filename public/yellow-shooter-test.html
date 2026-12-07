@@ -867,7 +867,8 @@ function triggerUpgradesMenu(){
                 gameRunning = false;
             }
         };
-
+        
+        overlay.appendChild(reroll);
         container.appendChild(card);
         
     });
@@ -926,8 +927,7 @@ function triggerUpgradesMenu(){
             triggerUpgradesMenu();
             }
         };
-        
-    overlay.appendChild(reroll);
+
     overlay.appendChild(container);
     document.body.appendChild(overlay);
 }
