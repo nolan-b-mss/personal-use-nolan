@@ -96,8 +96,8 @@ const assetsToPreload = [
     'sprites/soul-08-tankRanger.png',
     'sprites/soul-08-cosmicRanger.png',
     'sprites/soul-08-cosmic.png',
-    'sprites/soul-08-stardust.png',
-    'sprites/soul-08-cosmicBoss.png',
+    'sprites/soul-08-stardust.gif',
+    'sprites/soul-08-cosmicboss.png',
     'sprites/soul-08-ignited.png',
     'sprites/soul-08-necromancer.png',
     'sprites/soul-08-necromancer2.png',
@@ -357,6 +357,7 @@ let shotOnCooldown = false;
 let enemiesDefeated = 0;
 let totalUpgrades = 0;
 let upgradeChoices = 3;
+let rerollAmount = 1;
 let playerPaused = false;
 let upgradePaused = false;
 let deathPaused = false;
@@ -804,6 +805,61 @@ function triggerUpgradesMenu(){
     let container = document.createElement('div');
     container.style.display = 'flex';
     container.style.gap = '20px';
+
+    let reroll = document.createElement('div');
+        
+        reroll.style.display = 'flex';
+        reroll.style.flexDirection = 'column';
+        reroll.style.justifyContent = 'center';
+        reroll.style.alignItems = 'center';
+        reroll.style.width = '250px';
+        reroll.style.padding = '25px 20px';
+        reroll.style.backgroundColor = 'black';
+        reroll.style.color = 'white';
+        reroll.style.border = '2px solid yellow';
+        reroll.style.fontFamily = "'DeterminationMono', monospace";
+        reroll.style.cursor = 'pointer';
+        reroll.style.lineHeight = '1.5';
+
+        let rerollHeader = document.createElement('div');
+        rerollHeader.innerText = `Reroll`
+        rerollHeader.style.fontSize = '20px';
+        rerollHeader.style.fontWeight = 'bold';
+        rerollHeader.style.marginBottom = '15px';
+        rerollHeader.style.color = 'yellow';
+        rerollHeader.style.fontFamily = "DeterminationMono"
+        reroll.appendChild(rerollHeader);
+
+        let descText = document.createElement('div');
+        descText.innerText = `You have ${rerollAmount} rerolls left, you gain one every upgrade screen.`
+        descText.style.fontSize = '14px';
+        descText.style.textAlign = 'center';
+        descText.style.lineHeight = '1.4';
+        reroll.appendChild(descText);
+
+        reroll.onmouseover = () => { 
+            reroll.style.backgroundColor = 'yellow'; 
+            reroll.style.color = 'black'; 
+            rerollHeader.style.color = 'black';
+            if (!soundMuted){
+                selectSound.currentTime = 0;
+                selectSound.play();
+            }
+        };
+        reroll.onmouseout = () => { 
+            reroll.style.backgroundColor = 'black'; 
+            reroll.style.color = 'white'; 
+            rerollHeader.style.color = 'yellow'; 
+        };
+        reroll.onclick = () => {
+            if(rerollAmount > 0){
+            rerollAmount -= 1;
+            overlay.remove();
+            upgradePaused = false;
+            triggerUpgradesMenu();
+            }
+        };
+
 
     randomChoices.forEach(upgrade => {
         let card = document.createElement('button');
