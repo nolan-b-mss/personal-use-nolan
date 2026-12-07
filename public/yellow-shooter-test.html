@@ -276,7 +276,8 @@ const upgrades = [
     { upgradeID: 41, desc: "+4 max bullets", name: "Bullet Magnet", apply: () => { maxBullets += 4;}},
     { upgradeID: 42, desc: "/2 cooldown, x2 damage", name: "Dual Wield", apply: () => { maxBullets *= 2; shotCooldown /= 2; playerDamage *= 2;}},
     { upgradeID: 43, desc: "+2 speed", name: "Treadmill Experienced", apply: () => { playerSpeed += 2;}},
-    { upgradeID: 44, desc: "Improvements to ALL stats.", name: "Cheat Code", oneTime: true, apply:() => { playerSpeed += 1; playerDamage += 1; statBlockChance += 0.05; statCritChance += 0.05; upgradeChoices += 1; maxHealth += 1; playerHealth += 1; shotCooldown -= 50; bulletSpeed += 2; bulletSizeStat += 0.2; maxBullets += 2;  }}
+    { upgradeID: 44, desc: "Improvements to ALL stats.", name: "Cheat Code", oneTime: true, apply:() => { playerSpeed += 1; playerDamage += 1; statBlockChance += 0.05; statCritChance += 0.05; upgradeChoices += 1; maxHealth += 1; playerHealth += 1; shotCooldown -= 50; bulletSpeed += 2; bulletSizeStat += 0.2; maxBullets += 2; statHealChance += 0.02;}},
+    { upgradeID: 45, desc: "+2% chance on hit to heal 1 HP", name: "Vampiric Shots", apply:() => { statHealChance += 0.02;}},
 ];
 
 const damageSound = new Audio('sounds/damage.mp3')
@@ -343,11 +344,14 @@ let visualCritChance = 0;
 let statCritChance = 0;
 let visualBlockChance = 0;
 let statBlockChance = 0;
+let visualHealChance = 0;
+let statHealChance = 0;
 let totalDamage = 0;
 let totalDebuffDamage = 0;
 let damageTaken = 0;
 let timesFired = 0;
 let timesBlocked = 0;
+let healthStolen = 0;
 let shotCooldown = 250
 let shotOnCooldown = false;
 let enemiesDefeated = 0;
@@ -502,6 +506,7 @@ function movement() {
         //constant stat logic
         visualCritChance = statCritChance * 100;
         visualBlockChance = statBlockChance * 100;
+        visualHealChance = statHealChance * 100;
         if (playerHealth > maxHealth){playerHealth = maxHealth}
         if (playerSpeed < 0.75){playerSpeed = 0.75}
         if (shotCooldown < 5){shotCooldown = 5}
@@ -512,6 +517,8 @@ function movement() {
         if (statCritChance < 0){statCritChance = 0;}
         if (statBlockChance > 1.00){statBlockChance = 1.00;}
         if (statBlockChance < 0){statBlockChance = 0;}
+        if (statHealChance > 1.00){statHealChance = 1.00;}
+        if (statHealChance < 0){statHealChance = 0;}
         if (perfectionActive && maxHealth != 0.001){maxHealth = 0.001}
         if (waterGunActive && playerDamage > 1){playerDamage = 1}
         if (waterGunActive && allowBigShot){!allowBigShot}
@@ -642,6 +649,7 @@ Bullet Cooldown: ${shotCooldown}ms<br>
 Maximum Bullets: ${maxBullets}<br>
 Critical Chance: ${visualCritChance}%<br>
 Block Chance: ${visualBlockChance}%<br>
+Heal Chance: ${visualHealChance}%<br>
 <br>
 Controls<br>
 Pause = F<br>
@@ -748,6 +756,7 @@ function playerDeath(){
     Block Chance: ${visualBlockChance}%
     Hits Blocked: ${timesBlocked}
     Shots Fired: ${timesFired}
+    Health Stolen: ${healthStolen}
     Enemies Defeated: ${enemiesDefeated}
     Total Upgrades: ${totalUpgrades}
     
@@ -1064,6 +1073,13 @@ function movePlayerBullets() {
                     pBullet.x + currentBulletSize > enemy.x &&
                     pBullet.y < enemy.y + enemy.size &&
                     pBullet.y + currentBulletSize > enemy.y) {
+
+                    let healRoll = Math.random()
+                    let heal = healRoll < statHealChance;
+                    if (heal){
+                        healthStolen += 1
+                        playerHealth += 1
+                    }
 
                     if (pBullet.isBigShot) {
                         if (pBullet.damagedEnemies.has(enemy)) return; 
