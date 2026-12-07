@@ -511,6 +511,7 @@ function movement() {
         if (playerSpeed < 0.75){playerSpeed = 0.75}
         if (shotCooldown < 5){shotCooldown = 5}
         if (maxHealth < 0){maxHealth = 1}
+        if (playerHealth <= 0){playerDeath();}
         if (playerDamage < 0){playerDamage = 0.1}
         if (bulletSizeStat < 0){bulletSizeStat = 0.1}
         if (statCritChance > 1.00){statCritChance = 1.00;}
