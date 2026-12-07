@@ -868,9 +868,6 @@ function triggerUpgradesMenu(){
             }
         };
         
-        overlay.appendChild(reroll);
-        container.appendChild(card);
-        
     });
 
     let reroll = document.createElement('button');
@@ -928,6 +925,8 @@ function triggerUpgradesMenu(){
             }
         };
 
+    overlay.appendChild(reroll);
+    container.appendChild(card);
     overlay.appendChild(container);
     document.body.appendChild(overlay);
 }
