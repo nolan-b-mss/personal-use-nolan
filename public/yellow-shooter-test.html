@@ -151,7 +151,7 @@ const enemyTypes = {
     hyper: { health: 1, speed: 5, damage: 1, size: 32, isPoisoned: false, name: 'Hyper', source: 'sprites/soul-08-hyper.png' },
     kaizo: { health: 5, speed: 4, damage: 2, size: 32, isPoisoned: false, name: 'Kaizo', source: 'sprites/soul-08-kaizo.png' },
     kaizoBoss: { health: 325, speed: 3.5, damage: 2, size: 64, isPoisoned: false, name: 'Kaizo Boss', source: 'sprites/soul-08-kaizo.png' },
-    divine: { health: 350, speed: 0.25, damage: 2, size: 32, isPoisoned: false, name: 'Divine', source: 'sprites/soul-08-divine.gif'},
+    divine: { health: 1500, speed: 0.25, damage: 2, size: 32, isPoisoned: false, name: 'Mystery Summoner', source: 'sprites/soul-08-divine.gif'},
     ranger: { health: 5, speed: 0.25, damage: 1, size: 32, isPoisoned: false, name: 'Ranger', source: 'sprites/soul-08.png' },
     strongRanger: { health: 50, speed: 0.25, damage: 1, size: 32, isPoisoned: false, name: 'Strong Ranger', source: 'sprites/soul-08-strongRanger.png' },
     tankRanger: { health: 150, speed: 0.5, damage: 2, size: 48, isPoisoned: false, name: 'Tank Ranger', source: 'sprites/soul-08-tankRanger.png' },
@@ -224,7 +224,7 @@ const waveConfigurations = [
     { waveID: 33, enemies: [{type: 'stardust', count: 2}, {type: 'cosmicRanger', count: 3}] },
     { waveID: 34, enemies: [{type: 'cosmic', count: 10}, {type: 'stardust', count: 2}, {type:'cosmicRanger', count: 2}] },
     { waveID: 35, enemies: [{type: 'cosmicBoss', count: 1}] },
-    { waveID: 36, enemies: [{type: 'kaizo', count: 1}] },
+    { waveID: 36, enemies: [{type: 'kaizo', count: 1}, {type: 'summoner', count: 1}] },
     { waveID: 37, enemies: [{type: 'kaizo', count: 3}, {type: 'cosmicRanger', count: 3}] },
     { waveID: 38, enemies: [{type: 'hiddenBoss', count: 3}, {type: 'kaizo', count: 3}, {type: 'stardust', count: 3}] },
     { waveID: 39, enemies: [{type: 'kaizoBoss', count: 1}, {type: 'kaizo', count: 4}, {type: 'cosmicRanger', count: 1}] },
@@ -649,9 +649,9 @@ Bullet Speed: ${Math.round(bulletSpeed)}<br>
 Bullet Size: ${Math.round(bulletSizeStat)}x<br>
 Bullet Cooldown: ${shotCooldown}ms<br>
 Maximum Bullets: ${maxBullets}<br>
-Critical Chance: ${visualCritChance}%<br>
-Block Chance: ${visualBlockChance}%<br>
-Heal Chance: ${visualHealChance}%<br>
+Critical Chance: ${Math.round(visualCritChance)}%<br>
+Block Chance: ${Math.round(visualBlockChance)}%<br>
+Heal Chance: ${Math.round(visualHealChance)}%<br>
 Est. DPS: ${(playerDamage * 1000)/ shotCooldown}<br>
 <br>
 Controls<br>
@@ -1553,10 +1553,54 @@ function updateEnemies() {
         if (enemy.type === 'summoner'){
             if (!enemy.lastSpawnTime) enemy.lastSpawnTime = 0;
             let currentTime = Date.now();
-            if (currentTime - enemy.lastSpawnTime > 7500){
+            if (currentTime - enemy.lastSpawnTime > 5000){
                 enemy.lastSpawnTime = currentTime;
                 spawnSplitChild('boss1', enemy);
                 spawnSplitChild('boss1', enemy);
+            }
+        }
+        if (enemy.type === 'divine'){
+            if (!enemy.lastSpawnTime) enemy.lastSpawnTime = 0;
+            let currentTime = Date.now();
+            if (currentTime - enemy.lastSpawnTime > 5000){
+                let randomSpawn = Math.floor(Math.random() * 37);
+                enemy.lastSpawnTime = currentTime;
+                if (randomSpawn == 1){spawnSplitChild('chaser', enemy);}
+                else if (randomSpawn == 2){spawnSplitChild('fastChaser', enemy);}
+                else if (randomSpawn == 3){spawnSplitChild('enraged', enemy);}
+                else if (randomSpawn == 4){spawnSplitChild('hyper', enemy);}
+                else if (randomSpawn == 5){spawnSplitChild('kaizo', enemy);}
+                else if (randomSpawn == 6){spawnSplitChild('kaizoBoss', enemy);}
+                else if (randomSpawn == 7){spawnSplitChild('ranger', enemy);}
+                else if (randomSpawn == 8){spawnSplitChild('strongRanger', enemy);}
+                else if (randomSpawn == 9){spawnSplitChild('tankRanger', enemy);}
+                else if (randomSpawn == 10){spawnSplitChild('strong', enemy);}
+                else if (randomSpawn == 11){spawnSplitChild('hidden', enemy);}
+                else if (randomSpawn == 12){spawnSplitChild('hiddenBoss', enemy);}
+                else if (randomSpawn == 13){spawnSplitChild('boss1', enemy);}
+                else if (randomSpawn == 14){spawnSplitChild('boss2', enemy);}
+                else if (randomSpawn == 15){spawnSplitChild('boss3', enemy);}
+                else if (randomSpawn == 16){spawnSplitChild('boss4', enemy);}
+                else if (randomSpawn == 17){spawnSplitChild('boss5', enemy);}
+                else if (randomSpawn == 18){spawnSplitChild('boss6', enemy);}
+                else if (randomSpawn == 19){spawnSplitChild('boss7', enemy);}
+                else if (randomSpawn == 20){spawnSplitChild('splitter', enemy);}
+                else if (randomSpawn == 21){spawnSplitChild('splitter01', enemy);}
+                else if (randomSpawn == 22){spawnSplitChild('splitter02', enemy);}
+                else if (randomSpawn == 23){spawnSplitChild('splitter03', enemy);}
+                else if (randomSpawn == 24){spawnSplitChild('cosmic', enemy);}
+                else if (randomSpawn == 25){spawnSplitChild('scaredy', enemy);}
+                else if (randomSpawn == 26){spawnSplitChild('stardust', enemy);}
+                else if (randomSpawn == 27){spawnSplitChild('stardust1', enemy);}
+                else if (randomSpawn == 28){spawnSplitChild('stardust2', enemy);}
+                else if (randomSpawn == 29){spawnSplitChild('stardust3', enemy);}
+                else if (randomSpawn == 30){spawnSplitChild('cosmicRanger', enemy);}
+                else if (randomSpawn == 31){spawnSplitChild('cosmicBoss', enemy);}
+                else if (randomSpawn == 32){spawnSplitChild('ignited', enemy);}
+                else if (randomSpawn == 33){spawnSplitChild('necromancer', enemy);}
+                else if (randomSpawn == 34){spawnSplitChild('necromancer2', enemy);}
+                else if (randomSpawn == 35){spawnSplitChild('necromancer3', enemy);}
+                else if (randomSpawn == 36){spawnSplitChild('summoner', enemy);}
             }
         }
     });
