@@ -357,7 +357,7 @@ let shotOnCooldown = false;
 let enemiesDefeated = 0;
 let totalUpgrades = 0;
 let upgradeChoices = 3;
-let rerollAmount = 1;
+let rerollAmount = 0;
 let playerPaused = false;
 let upgradePaused = false;
 let deathPaused = false;
@@ -645,13 +645,14 @@ Wave ${currentWaveIndex}<br>
 Enemies left: ${activeEnemies.length}<br>
 Speed: ${playerSpeed}<br>
 Damage: ${playerDamage}<br>
-Bullet Speed: ${bulletSpeed}<br>
-Bullet Size: ${bulletSizeStat}x<br>
+Bullet Speed: ${Math.round(bulletSpeed)}<br>
+Bullet Size: ${Math.round(bulletSizeStat)}x<br>
 Bullet Cooldown: ${shotCooldown}ms<br>
 Maximum Bullets: ${maxBullets}<br>
 Critical Chance: ${visualCritChance}%<br>
 Block Chance: ${visualBlockChance}%<br>
 Heal Chance: ${visualHealChance}%<br>
+Est. DPS: ${(playerDamage * 1000)/ shotCooldown}<br>
 <br>
 Controls<br>
 Pause = F<br>
@@ -927,7 +928,7 @@ function triggerUpgradesMenu(){
         
 
     });
-    
+
     overlay.appendChild(container);
     overlay.appendChild(reroll);
     document.body.appendChild(overlay);
