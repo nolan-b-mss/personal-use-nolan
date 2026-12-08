@@ -170,7 +170,6 @@ const enemyTypes = {
     splitter02: { health: 2, speed: 2.25, damage: 1, size: 15, isPoisoned: false, name: 'Splitter2', source: 'sprites/soul-08-splitter.png' },
     splitter03: { health: 1, speed: 2.50, damage: 1, size: 8, isPoisoned: false, name: 'Splitter3', source: 'sprites/soul-08.png' },
     scaredy: { health: 6, speed: -3, damage: 2, size: 32, isPoisoned: false, name: 'Scaredy', source: 'sprites/soul-08.png' },
-    endbringer: { health: 1e+9999, speed: 10, damage: 1e+9999, size: 96, name: 'Endbringer', isPoisoned: false, source: 'sprites/friend2.png' },
     cosmic: { health: 50, speed: 2, damage: 2, size: 32, isPoisoned: false, name: 'Cosmic', source: 'sprites/soul-08-cosmic.png' },
     stardust: { health: 100, speed: 2, damage: 2, size: 60, isPoisoned: false, name: 'Stardust', source: 'sprites/soul-08-stardust.gif'},
     stardust1: { health: 50, speed: 2.25, damage: 2, size: 30, isPoisoned: false, name: 'Stardust1', source: 'sprites/soul-08-stardust.gif'},
@@ -181,10 +180,15 @@ const enemyTypes = {
     ignited: { health: 150, speed: 2, damage: 1, size: 32, isPoisoned: false, name: 'Ignited', source: 'sprites/soul-08-ignited.png'},
     necromancer: { health: 75, speed: 0.25, damage: 1, size: 64, isPoisoned: false, name: 'Necromancer', source: 'sprites/soul-08-necromancer.png'},
     necromancer2: { health: 175, speed: 0.25, damage: 1, size: 64, isPoisoned: false, name: 'Necromancer 2', source: 'sprites/soul-08-necromancer2.png'},
-    necromancer3: { health: 275, speed: 0.25, damage: 1, size: 96, isPoisoned: false, name: 'Necromancer 2', source: 'sprites/soul-08-necromancer3.png'},
-    summoner: { health: 350, speed: 0.5, damage: 1, size: 96, isPoisoned: false, name: 'Summoner', source: 'sprites/soul-08-summoner.png'},
+    necromancer3: { health: 275, speed: 0.25, damage: 1, size: 96, isPoisoned: false, name: 'Necromancer 3', source: 'sprites/soul-08-necromancer3.png'},
+    summoner: { health: 875, speed: 0.5, damage: 1, size: 96, isPoisoned: false, name: 'Summoner', source: 'sprites/soul-08-summoner.png'},
+    determined1: {health: 750, speed: 3, damage: 2, size: 32, isPoisoned: false, name: 'Determined', source: 'sprites/soul-08-determined1.png'},
+    determined2: {health: 375, speed: 5, damage: 2, size: 32, isPoisoned: false, name: 'Determined', source: 'sprites/soul-08-determined2.png'},
+
+    // should never appear in-game, with exceptions
     necromancer999: { health: 1e+9999, speed: 0.25, damage: 1, size: 64, isPoisoned: false, name: 'Necromancer?', source: 'sprites/soul-08-necromancer.png'},
     necromancer000: { health: 1e+9999, speed: 0.25, damage: 1, size: 64, isPoisoned: false, name: 'Necromancer?', source: 'sprites/soul-08-necromancer.png'},
+    endbringer: { health: 1e+9999, speed: 10, damage: 1e+9999, size: 96, name: 'Endbringer', isPoisoned: false, source: 'sprites/friend2.png' },
 };
 
 const waveConfigurations = [
@@ -212,24 +216,27 @@ const waveConfigurations = [
     { waveID: 21, enemies: [{type: 'hyper', count: 1}, {type: 'splitter', count: 1}, {type: 'hiddenBoss', count: 2}, {type:'boss3', count: 1} ]},
     { waveID: 22, enemies: [{type: 'hyper', count: 2}, {type: 'splitter', count: 2}, {type: 'necromancer3', count: 1}] },
     { waveID: 23, enemies: [{type: 'hyper', count: 3}, {type: 'boss3', count: 1}, {type:'splitter', count: 1}] },
-    { waveID: 24, enemies: [{type: 'hyper', count: 3}, {type: 'necromancer3', count: 2,}, {type: 'tankRanger', count: 1}] },
+    { waveID: 24, enemies: [{type: 'hyper', count: 3}, {type: 'necromancer3', count: 2}, {type: 'tankRanger', count: 1}] },
     { waveID: 25, enemies: [{type: 'boss5', count: 1}] },
     { waveID: 26, enemies: [{type: 'boss4', count: 1}, {type: 'tankRanger', count: 3}] },
     { waveID: 27, enemies: [{type: 'tankRanger', count: 2}, {type: 'hyper', count: 5}, {type: 'boss2', count: 3}] },
     { waveID: 28, enemies: [{type: 'boss5', count: 1}, {type: 'tankRanger', count: 4}] },
     { waveID: 29, enemies: [{type: 'boss3', count: 2}, {type: 'tankRanger', count: 4}, {type: 'hyper', count: 2}, {type: 'hiddenBoss', count: 5}]},
     { waveID: 30, enemies: [{type: 'boss6', count: 1}] },
-    { waveID: 31, enemies: [{type: 'cosmic', count: 5}] },
-    { waveID: 32, enemies: [{type: 'stardust', count: 1}] },
+    { waveID: 31, enemies: [{type: 'cosmic', count: 5}, {type: 'necromancer3', count: 2}] },
+    { waveID: 32, enemies: [{type: 'stardust', count: 1}, {type: 'necromancer2', count: 1}] },
     { waveID: 33, enemies: [{type: 'stardust', count: 2}, {type: 'cosmicRanger', count: 3}] },
-    { waveID: 34, enemies: [{type: 'cosmic', count: 10}, {type: 'stardust', count: 2}, {type:'cosmicRanger', count: 2}] },
+    { waveID: 34, enemies: [{type: 'necromancer', count: 1}, {type: 'necromancer2', count: 1}, {type: 'necromancer3', count: 1}, {type: 'summoner', count: 1}]},
     { waveID: 35, enemies: [{type: 'cosmicBoss', count: 1}] },
     { waveID: 36, enemies: [{type: 'kaizo', count: 1}, {type: 'summoner', count: 1}] },
     { waveID: 37, enemies: [{type: 'kaizo', count: 3}, {type: 'cosmicRanger', count: 3}] },
     { waveID: 38, enemies: [{type: 'hiddenBoss', count: 3}, {type: 'kaizo', count: 3}, {type: 'stardust', count: 3}] },
-    { waveID: 39, enemies: [{type: 'kaizoBoss', count: 1}, {type: 'kaizo', count: 4}, {type: 'cosmicRanger', count: 1}] },
+    { waveID: 39, enemies: [{type: 'kaizoBoss', count: 1}, {type: 'kaizo', count: 4}, {type: 'cosmicRanger', count: 1}, {type: 'summoner', count: 2}] },
     { waveID: 40, enemies: [{type: 'boss7', count: 1}] },
     { waveID: 41, enemies: [{type: 'kaizo', count: 4}, {type: 'ignited', count: 5}, {type: 'tankRanger', count: 1}] },
+    { waveID: 42, enemies: [{type: 'boss7', count: 1}, {type: 'summoner', count: 2}, {type: 'tankRanger', count: 1}, {type:'ignited', count: 7}]},
+    { waveID: 43, enemies: [{type: 'divine', count: 1}, {type: 'ignited', count: 8}, {type: 'tankRanger', count: 1}]},
+    { waveID: 44, enemies: [{type: 'divine', count: 2}, {type: 'kaizo', count: 8}, {type: 'ignited', count: 8}]},
 ];
 
 const upgrades = [
@@ -1553,10 +1560,10 @@ function updateEnemies() {
         if (enemy.type === 'summoner'){
             if (!enemy.lastSpawnTime) enemy.lastSpawnTime = 0;
             let currentTime = Date.now();
-            if (currentTime - enemy.lastSpawnTime > 5000){
+            if (currentTime - enemy.lastSpawnTime > 6000){
                 enemy.lastSpawnTime = currentTime;
-                spawnSplitChild('boss1', enemy);
-                spawnSplitChild('boss1', enemy);
+                spawnSplitChild('boss2', enemy); spawnSplitChild('boss2', enemy);
+                spawnSplitChild('boss3', enemy);
             }
         }
         if (enemy.type === 'divine'){
