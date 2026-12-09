@@ -103,6 +103,12 @@ const assetsToPreload = [
     'sprites/soul-08-necromancer2.png',
     'sprites/soul-08-necromancer3.png',
     'sprites/soul-08-summoner.png',
+    'sprites/soul-08-boss8.gif',
+    'sprites/soul-01.png',
+    'sprites/soul-08-benighted.png',
+    'sprites/soul-08-tainted.png',
+    'sprites/soul-08-tarnished.png',
+    'sprites/soul-08-spore.png',
     'sprites/yellow-enemybullet.png',
 ];
 
@@ -151,7 +157,7 @@ const enemyTypes = {
     hyper: { health: 1, speed: 5, damage: 1, size: 32, isPoisoned: false, name: 'Hyper', source: 'sprites/soul-08-hyper.png' },
     kaizo: { health: 5, speed: 4, damage: 2, size: 32, isPoisoned: false, name: 'Kaizo', source: 'sprites/soul-08-kaizo.png' },
     kaizoBoss: { health: 325, speed: 3.5, damage: 2, size: 64, isPoisoned: false, name: 'Kaizo Boss', source: 'sprites/soul-08-kaizo.png' },
-    divine: { health: 1500, speed: 0.25, damage: 2, size: 32, isPoisoned: false, name: 'Mystery Summoner', source: 'sprites/soul-08-divine.gif'},
+    mysterySummoner: { health: 1500, speed: 0.25, damage: 2, size: 32, isPoisoned: false, name: 'Mystery Summoner', source: 'sprites/soul-08-divine.gif'},
     ranger: { health: 5, speed: 0.25, damage: 1, size: 32, isPoisoned: false, name: 'Ranger', source: 'sprites/soul-08.png' },
     strongRanger: { health: 50, speed: 0.25, damage: 1, size: 32, isPoisoned: false, name: 'Strong Ranger', source: 'sprites/soul-08-strongRanger.png' },
     tankRanger: { health: 150, speed: 0.5, damage: 2, size: 48, isPoisoned: false, name: 'Tank Ranger', source: 'sprites/soul-08-tankRanger.png' },
@@ -163,8 +169,9 @@ const enemyTypes = {
     boss3: { health: 250, speed: 2.75, damage: 1, size: 80, isPoisoned: false, name: 'Speedy Boss', source: 'sprites/soul-08-boss3.png' },
     boss4: { health: 500, speed: 2.5, damage: 2, size: 100, isPoisoned: false, name: 'Giant Boss', source: 'sprites/soul-08-boss4.png' },
     boss5: { health: 650, speed: 2.75, damage: 2, size: 100, isPoisoned: false, name: 'Tank', source: 'sprites/soul-08-boss5.png'},
-    boss6: { health: 800, speed: 2.75, damage: 3, size: 120, isPoisoned: false, name: 'Elite', source: 'sprites/soul-08-boss6.png'},
-    boss7: { health: 1000, speed: 2.5, damage: 3, size: 110, isPoisoned: false, name: 'Infernal', source: 'sprites/soul-08-boss7.png'},
+    boss6: { health: 800, speed: 2.75, damage: 2, size: 120, isPoisoned: false, name: 'Elite', source: 'sprites/soul-08-boss6.png'},
+    boss7: { health: 1000, speed: 2.5, damage: 2, size: 110, isPoisoned: false, name: 'Infernal', source: 'sprites/soul-08-boss7.png'},
+    boss8: { health: 2500, speed: 3, damage: 2, size: 100, isPoisoned: false, name: 'Revelated', source: 'sprites/soul-08-boss8.gif'},
     splitter: { health: 10, speed: 1.75, damage: 1, size: 45, isPoisoned: false, name: 'Splitter', source: 'sprites/soul-08-splitter.png' },
     splitter01: { health: 5, speed: 2, damage: 1, size: 30, isPoisoned: false, name: 'Splitter1', source: 'sprites/soul-08-splitter.png' },
     splitter02: { health: 2, speed: 2.25, damage: 1, size: 15, isPoisoned: false, name: 'Splitter2', source: 'sprites/soul-08-splitter.png' },
@@ -184,6 +191,11 @@ const enemyTypes = {
     summoner: { health: 875, speed: 0.5, damage: 1, size: 96, isPoisoned: false, name: 'Summoner', source: 'sprites/soul-08-summoner.png'},
     determined1: {health: 750, speed: 3, damage: 2, size: 32, isPoisoned: false, name: 'Determined', source: 'sprites/soul-08-determined1.png'},
     determined2: {health: 375, speed: 5, damage: 2, size: 32, isPoisoned: false, name: 'Determined', source: 'sprites/soul-08-determined2.png'},
+    angel: {health: 1500, speed: 3, damage: 2, size: 48, isPoisoned: false, name: 'Angel', source: 'sprites/soul-01.png'},
+    benighted: {health: 300, speed: 2.25, damage: 1, size: 16, isPoisoned: false, name: 'Benighted', source: 'sprites/soul-08-benighted.png' },
+    tainted: {health: 500, speed: 2.5, damage: 1, size: 32, isPoisoned: false, name: 'Tainted', source: 'sprites/soul-08-tainted.png'},
+    tarnished: {health: 750, speed: 0.25, damage: 1, size: 48, isPoisoned: false, name: 'Tarnished', source: 'sprites/soul-08-tarnished.png'},
+    spore: {health: 100, speed: 2.5, damage: 1, size: 16, isPoisoned: false, name: 'Spore', source: 'sprites/soul-08-spore.png'},
 
     // should never appear in-game, with exceptions
     necromancer999: { health: 1e+9999, speed: 0.25, damage: 1, size: 64, isPoisoned: false, name: 'Necromancer?', source: 'sprites/soul-08-necromancer.png'},
@@ -235,8 +247,13 @@ const waveConfigurations = [
     { waveID: 40, enemies: [{type: 'boss7', count: 1}] },
     { waveID: 41, enemies: [{type: 'kaizo', count: 4}, {type: 'ignited', count: 5}, {type: 'tankRanger', count: 1}] },
     { waveID: 42, enemies: [{type: 'boss7', count: 1}, {type: 'summoner', count: 2}, {type: 'tankRanger', count: 1}, {type:'ignited', count: 7}]},
-    { waveID: 43, enemies: [{type: 'divine', count: 1}, {type: 'ignited', count: 8}, {type: 'tankRanger', count: 1}]},
-    { waveID: 44, enemies: [{type: 'divine', count: 2}, {type: 'kaizo', count: 8}, {type: 'ignited', count: 8}]},
+    { waveID: 43, enemies: [{type: 'mysterySummoner', count: 1}, {type: 'ignited', count: 8}, {type: 'tankRanger', count: 1}, {type:'determined1', count: 1}]},
+    { waveID: 44, enemies: [{type: 'mysterySummoner', count: 2}, {type: 'kaizo', count: 8}, {type: 'ignited', count: 8}]},
+    { waveID: 45, enemies: [{type: 'boss8', count: 1}]},
+    { waveID: 46, enemies: [{type: 'benighted', count: 3}, {type: 'tainted', count: 3}, {type: 'tarnished', count: 3}]},
+    { waveID: 47, enemies: [{type: 'determined', count: 1}, {type: 'benighted', count: 4}, {type: 'tainted', count: 4}, {type: 'tarnished', count: 1} ]},
+    { waveID: 48, enemies: [{type: 'determined', count: 3}, {type: 'tarnished', count: 4}]},
+    { waveID: 49, enemies: [{type: 'kaizo', count: 5}, {type:'benighted', count: 5}, {type: 'tainted', count: 3}]}
 ];
 
 const upgrades = [
@@ -517,7 +534,7 @@ function movement() {
         visualHealChance = statHealChance * 100;
         if (playerHealth > maxHealth){playerHealth = maxHealth}
         if (playerSpeed < 0.75){playerSpeed = 0.75}
-        if (shotCooldown < 5){shotCooldown = 5}
+        if (shotCooldown < 50 && !waterGunActive){shotCooldown = 50}
         if (maxHealth < 0){maxHealth = 1}
         if (playerHealth <= 0){playerDeath();}
         if (playerDamage < 0){playerDamage = 0.1}
@@ -531,6 +548,7 @@ function movement() {
         if (perfectionActive && maxHealth != 0.001){maxHealth = 0.001}
         if (waterGunActive && playerDamage > 1){playerDamage = 1}
         if (waterGunActive && allowBigShot){!allowBigShot}
+        if (waterGunActive){shotCooldown = 5}
         
         //enemy collision
         activeEnemies.forEach(enemy => {
@@ -1238,6 +1256,16 @@ function movePlayerBullets() {
                                 spawnSplitChild('stardust3', enemy);
                             }
                         }
+                        if (enemy.type === 'determined1'){
+                            for (let i = 0; i < 1; i++) {
+                                spawnSplitChild('determined2', enemy);
+                            }
+                        }
+                        if (enemy.type === 'tainted'){
+                            for (let i = 0; i < 4; i++) {
+                                spawnSplitChild('spore', enemy);
+                            }
+                        }
                     }
                     }
                 }
@@ -1464,7 +1492,7 @@ function updateEnemies() {
         if (enemy.y < minEnemyY) {enemy.y = minEnemyY;}
         if (enemy.y > maxEnemyY) {enemy.y = maxEnemyY;} 
 
-        if (enemy.type === 'ranger' || enemy.type === 'strongRanger' || enemy.type === 'tankRanger' || enemy.type === 'cosmicBoss' || enemy.type === 'cosmicRanger') {
+        if (enemy.type === 'ranger' || enemy.type === 'strongRanger' || enemy.type === 'tankRanger' || enemy.type === 'cosmicBoss' || enemy.type === 'cosmicRanger' || enemy.type === 'tarnished') {
             if (!enemy.lastShotTime) enemy.lastShotTime = 0;
             let currentTime = Date.now();
             
@@ -1478,7 +1506,7 @@ function updateEnemies() {
                 let enemyBulletSpeed = 4;
                 if (enemy.type === 'ranger' || enemy.type === 'strongRanger'){enemyBulletSpeed = 4;}
                 if (enemy.type === 'tankRanger' || enemy.type === 'cosmicRanger'){enemyBulletSpeed = 8;}
-                if (enemy.type === 'cosmicBoss'){enemyBulletSpeed = 12;}
+                if (enemy.type === 'cosmicBoss' || enemy.type === 'tarnished'){enemyBulletSpeed = 12;}
                 
                 let veloX = (shootDeltaX / shootDist) * enemyBulletSpeed;
                 let veloY = (shootDeltaY / shootDist) * enemyBulletSpeed;
@@ -1566,7 +1594,7 @@ function updateEnemies() {
                 spawnSplitChild('boss3', enemy);
             }
         }
-        if (enemy.type === 'divine'){
+        if (enemy.type === 'mysterySummoner'){
             if (!enemy.lastSpawnTime) enemy.lastSpawnTime = 0;
             let currentTime = Date.now();
             if (currentTime - enemy.lastSpawnTime > 5000){
@@ -1608,6 +1636,14 @@ function updateEnemies() {
                 else if (randomSpawn == 34){spawnSplitChild('necromancer2', enemy);}
                 else if (randomSpawn == 35){spawnSplitChild('necromancer3', enemy);}
                 else if (randomSpawn == 36){spawnSplitChild('summoner', enemy);}
+            }
+        }
+        if (enemy.type === 'tarnished'){
+            if (!enemy.lastSpawnTime) enemy.lastSpawnTime = 0;
+            let currentTime = Date.now();
+            if (currentTime - enemy.lastSpawnTime > 3000){
+                enemy.lastSpawnTime = currentTime;
+                spawnSplitChild('spore', enemy);
             }
         }
     });
