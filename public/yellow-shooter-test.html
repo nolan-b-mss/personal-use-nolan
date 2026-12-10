@@ -1723,6 +1723,12 @@ function startGame() {
     spawnWave(currentWaveIndex);
     audioCtx.resume();
 }
+window.addEventListener("beforeunload", function (event) {
+    if (gameRunning && !deathPaused) {
+        event.preventDefault();
+        event.returnValue = "";
+    }
+});
 </script>
 </body>
 </html>
