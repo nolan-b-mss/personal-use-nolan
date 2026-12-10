@@ -399,6 +399,12 @@ let currentWaveIndex = 0;
 let waveTransitioning = false;
 
 document.onkeydown = function(event){
+    if (event.ctrlKey && !event.altKey && !event.metaKey) {
+        const keyLower = event.key.toLowerCase();
+        if (keyLower !== "q" && event.key !== "Backspace") {
+            event.preventDefault();
+        }
+    }
     if (event.key === "w" || event.key === "W"){ up = true; }
     if (event.key === "s" || event.key === "S"){ down = true; }
     if (event.key === "a" || event.key === "A"){ left = true; }
@@ -454,7 +460,6 @@ document.onkeydown = function(event){
         if (!soundMuted){soundMuted = true;}
         else if (soundMuted){soundMuted = false;}
     }
-    if (event.ctrlKey && (event.key === "A" || event.key === "a" || event.key === "W" || event.key === "w" || event.key === "S" || event.key === "s" || event.key === "D" || event.key === "d" )){event.preventDefault();}
     
 };
 
