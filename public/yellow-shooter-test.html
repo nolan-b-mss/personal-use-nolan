@@ -952,8 +952,9 @@ function triggerUpgradesMenu(){
             upgradePaused = false;
 
             if (currentWaveIndex < waveConfigurations.length) {
+                if (currentWaveIndex != 0){
                 setTimeout(() => spawnWave(currentWaveIndex), 1000);
-            } else {
+            }} else {
                 gameRunning = false;
             }
         };
