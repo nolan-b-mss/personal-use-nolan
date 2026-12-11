@@ -251,8 +251,8 @@ const waveConfigurations = [
     { waveID: 44, enemies: [{type: 'mysterySummoner', count: 2}, {type: 'kaizo', count: 8}, {type: 'ignited', count: 8}]},
     { waveID: 45, enemies: [{type: 'boss8', count: 1}]},
     { waveID: 46, enemies: [{type: 'benighted', count: 3}, {type: 'tainted', count: 3}, {type: 'tarnished', count: 3}]},
-    { waveID: 47, enemies: [{type: 'determined', count: 1}, {type: 'benighted', count: 4}, {type: 'tainted', count: 4}, {type: 'tarnished', count: 1} ]},
-    { waveID: 48, enemies: [{type: 'determined', count: 3}, {type: 'tarnished', count: 4}]},
+    { waveID: 47, enemies: [{type: 'determined1', count: 1}, {type: 'benighted', count: 4}, {type: 'tainted', count: 4}, {type: 'tarnished', count: 1} ]},
+    { waveID: 48, enemies: [{type: 'determined1', count: 3}, {type: 'tarnished', count: 4}]},
     { waveID: 49, enemies: [{type: 'kaizo', count: 5}, {type:'benighted', count: 5}, {type: 'tainted', count: 3}]}
 ];
 
@@ -287,7 +287,7 @@ const upgrades = [
     { upgradeID: 28, desc: "Absurdly high damage, just don't get hit. +20% block chance", name: "Perfection", oneTime: true, apply: () => { maxHealth = 0.001; playerDamage += 20; perfectionActive = true; statBlockChance += 0.20}},
     { upgradeID: 29, desc: "Absurdly low cooldown, absurdly low damage. Infinite Bullets. Damage capped at 1. Overrides Big Shot", name: "Water Gun", oneTime: true, apply: () => { maxBullets = 1e+9999; playerDamage = 0.1, shotCooldown = 0; waterGunActive = true; allowBigShot = false;}},
     { upgradeID: 30, desc: "+1 Upgrade choice", name: "More options", apply: () => {upgradeChoices += 1;}},
-    { upgradeID: 31, desc: "It is waiting for you", name: "???", oneTime: true, apply: () => {allowEndbringer = true;}}, //might remove later
+    { upgradeID: 31, desc: "It is waiting for you", name: "Devil Deal", oneTime: true, apply: () => {allowEndbringer = true;}}, //might remove later
     { upgradeID: 32, desc: "+3 Damage, +4 max bullets, -75ms cooldown, +5% crit chance", name: "Pack-a-punch", apply: () => { playerDamage += 3; maxBullets += 4; shotCooldown -= 75; statCritChance += 0.05;}},
     { upgradeID: 33, desc: "Minor improvements to most stats", name: "Training", apply: () => { playerDamage += 1; playerSpeed += 0.25; maxHealth += 1; playerHealth += 1; shotCooldown -= 25; bulletSpeed += 1; bulletSizeStat += 0.1; maxBullets += 1;}},
     { upgradeID: 34, desc: "Medium improvements to most stats", name: "Experienced", apply: () => { playerDamage += 2; playerSpeed += 0.5; maxHealth += 2; playerHealth += 2; shotCooldown -= 50; bulletSpeed += 2; bulletSizeStat += 0.2; maxBullets += 2;}},
