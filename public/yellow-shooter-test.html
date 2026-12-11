@@ -190,12 +190,13 @@ const enemyTypes = {
     necromancer3: { health: 275, speed: 0.25, damage: 1, size: 96, isPoisoned: false, name: 'Necromancer 3', source: 'sprites/soul-08-necromancer3.png'},
     summoner: { health: 875, speed: 0.5, damage: 1, size: 96, isPoisoned: false, name: 'Summoner', source: 'sprites/soul-08-summoner.png'},
     determined1: {health: 750, speed: 3, damage: 2, size: 32, isPoisoned: false, name: 'Determined', source: 'sprites/soul-08-determined1.png'},
-    determined2: {health: 375, speed: 5, damage: 2, size: 32, isPoisoned: false, name: 'Determined', source: 'sprites/soul-08-determined2.png'},
+    determined2: {health: 750, speed: 5, damage: 2, size: 32, isPoisoned: false, name: 'Determined', source: 'sprites/soul-08-determined2.png'},
     angel: {health: 1500, speed: 3, damage: 2, size: 48, isPoisoned: false, name: 'Angel', source: 'sprites/soul-01.png'},
     benighted: {health: 300, speed: 2.25, damage: 1, size: 16, isPoisoned: false, name: 'Benighted', source: 'sprites/soul-08-benighted.png' },
     tainted: {health: 500, speed: 2.5, damage: 1, size: 32, isPoisoned: false, name: 'Tainted', source: 'sprites/soul-08-tainted.png'},
     tarnished: {health: 750, speed: 0.25, damage: 1, size: 48, isPoisoned: false, name: 'Tarnished', source: 'sprites/soul-08-tarnished.png'},
     spore: {health: 100, speed: 2.5, damage: 1, size: 16, isPoisoned: false, name: 'Spore', source: 'sprites/soul-08-spore.png'},
+    reaver: {health: 10000, speed: 4, damage: 2, size: 120, isPoisoned: false, name: 'Reaver', source: 'sprites/soul-08.png'},
 
     // should never appear in-game, with exceptions
     necromancer999: { health: 1e+9999, speed: 0.25, damage: 1, size: 64, isPoisoned: false, name: 'Necromancer?', source: 'sprites/soul-08-necromancer.png'},
@@ -432,6 +433,7 @@ document.onkeydown = function(event){
         } else {
             tutorialOnScreen = false;
             startGame();
+            triggerUpgradesMenu();
         }
     }
     if ((event.key === "e" || event.key === "E") && !playerPaused && !upgradePaused && !deathPaused) {
