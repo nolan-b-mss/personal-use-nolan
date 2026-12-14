@@ -192,7 +192,7 @@ const enemyTypes = {
     determined1: {health: 750, speed: 3, damage: 2, size: 32, isPoisoned: false, name: 'Determined', source: 'sprites/soul-08-determined1.png'},
     determined2: {health: 750, speed: 5, damage: 2, size: 32, isPoisoned: false, name: 'Determined', source: 'sprites/soul-08-determined2.png'},
     angel: {health: 1500, speed: 3, damage: 2, size: 48, isPoisoned: false, name: 'Angel', source: 'sprites/soul-01.png'},
-    benighted: {health: 300, speed: 2.25, damage: 1, size: 16, isPoisoned: false, name: 'Benighted', source: 'sprites/soul-08-benighted.png' },
+    benighted: {health: 300, speed: 2.25, damage: 1, size: 32, isPoisoned: false, name: 'Benighted', source: 'sprites/soul-08-benighted.png' },
     tainted: {health: 500, speed: 2.5, damage: 1, size: 32, isPoisoned: false, name: 'Tainted', source: 'sprites/soul-08-tainted.png'},
     tarnished: {health: 750, speed: 0.25, damage: 1, size: 48, isPoisoned: false, name: 'Tarnished', source: 'sprites/soul-08-tarnished.png'},
     spore: {health: 100, speed: 2.5, damage: 1, size: 16, isPoisoned: false, name: 'Spore', source: 'sprites/soul-08-spore.png'},
@@ -430,11 +430,12 @@ document.onkeydown = function(event){
             } else if (!allowBigShot && !shotOnCooldown && allowAutoFire) {
                 playerIsShooting = true;
             }
-        } else {
+            } else {
             tutorialOnScreen = false;
             startGame();
+            waveTransitioning = true;
             triggerUpgradesMenu();
-        }
+            }
     }
     if ((event.key === "e" || event.key === "E") && !playerPaused && !upgradePaused && !deathPaused) {
         if (!rotateKeyDebounced){
@@ -950,18 +951,16 @@ function triggerUpgradesMenu(){
             overlay.remove();
             if (!soundMuted){upgradeSound.play();}
             upgradePaused = false;
-
+            
             if (currentWaveIndex < waveConfigurations.length) {
-                if (currentWaveIndex != 0){
                 setTimeout(() => spawnWave(currentWaveIndex), 1000);
-            }} else {
+            } else {
                 gameRunning = false;
             }
         };
         
         container.appendChild(card);
         
-
     });
 
     overlay.appendChild(container);
