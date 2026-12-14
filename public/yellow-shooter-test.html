@@ -303,7 +303,8 @@ const upgrades = [
     { upgradeID: 43, desc: "+2 speed", name: "Treadmill Experienced", apply: () => { playerSpeed += 2;}},
     { upgradeID: 44, desc: "Improvements to ALL stats.", name: "Cheat Code", oneTime: true, apply:() => { playerSpeed += 1; playerDamage += 1; statBlockChance += 0.05; statCritChance += 0.05; upgradeChoices += 1; maxHealth += 1; playerHealth += 1; shotCooldown -= 50; bulletSpeed += 2; bulletSizeStat += 0.2; maxBullets += 2; statHealChance += 0.02;}},
     { upgradeID: 45, desc: "+2% chance on hit to heal 1 HP", name: "Vampiric Shots", apply:() => { statHealChance += 0.02;}},
-    { upgradeID: 46, desc: "You cannot see your upgrades anymore. Your stats change every wave. Good luck.", name: "CHAOS, CHAOS!", oneTime: true, apply:() => { chaosActive = true;}}
+    { upgradeID: 46, desc: "You cannot see your upgrades anymore. Your stats change every wave. Good luck.", name: "CHAOS, CHAOS!", oneTime: true, apply:() => { chaosActive = true;}},
+    { upgradeID: 47, desc: "+25% Block Chance", name: "Green's Blessing", oneTime: true, apply:() => { statBlockChance += 0.25;}},
 ];
 
 const damageSound = new Audio('sounds/damage.mp3')
@@ -924,7 +925,17 @@ function triggerUpgradesMenu(){
         card.appendChild(nameHeader);
 
         let descText = document.createElement('div');
-        if (!chaosActive){descText.innerText = upgrade.desc;} else {descText.innerText = 'THE WORLD REVOLVES AROUND ME, ME!'}
+        if (!chaosActive){descText.innerText = upgrade.desc;} else {let randomText = Math.floor(Math.random() * 9);
+                                                                    if (randomText = 0){descText.innerText = 'I CAN DO ANYTHING!';}
+                                                                    else if (randomText = 1){descText.innerText = 'THE WORLD REVOLVES AROUND ME, ME!'}
+                                                                    else if (randomText = 2){descText.innerText = 'METAMORPHOSIS!'}
+                                                                    else if (randomText = 3){descText.innerText = 'THE TRUE AND NEO CHAOS!'}
+                                                                    else if (randomText = 4){descText.innerText = 'HOW CAN YOU REFUSE, WHEN YOU ARE ALREADY PLAYING?'}
+                                                                    else if (randomText = 5){descText.innerText = 'ISNT IT SO LOVELY TO BE FREE?'}
+                                                                    else if (randomText = 6){descText.innerText = 'THE AIR CRACKLES WITH FREEDOM, FREEDOM!'}
+                                                                    else if (randomText = 7){descText.innerText = 'THESE CURTAINS ARE REALLY ON FIRE, FIRE!'}
+                                                                    else if (randomText = 8){descText.innerText = 'WHEN YOUR HP DROPS TO 0, YOU LOSE, LOSE!'} 
+                                                                }
         descText.style.fontSize = '14px';
         descText.style.textAlign = 'center';
         descText.style.lineHeight = '1.4';
@@ -1350,7 +1361,7 @@ function spawnWave(waveIndex) {
     }, 1000);
     if (chaosActive){
         if(chaosActive){
-            let randomNum = Math.random() * (1.5 - 0.5) + 0.5;
+            let randomNum = Math.random() * (2 - 0.75) + 0.75;
             playerDamage *= randomNum;
         }
         if(chaosActive){
@@ -1362,7 +1373,7 @@ function spawnWave(waveIndex) {
             shotCooldown *= randomNum;
         }
         if(chaosActive){
-            let randomNum = Math.random() * (2 - 0.5) + 0.5;
+            let randomNum = Math.random() * (2 - 0.25) + 0.5;
             maxBullets *= randomNum;
         }
     }
