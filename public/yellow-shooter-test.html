@@ -926,15 +926,15 @@ function triggerUpgradesMenu(){
 
         let descText = document.createElement('div');
         if (!chaosActive){descText.innerText = upgrade.desc;} else {let randomText = Math.floor(Math.random() * 9);
-                                                                    if (randomText = 0){descText.innerText = 'I CAN DO ANYTHING!';}
-                                                                    else if (randomText = 1){descText.innerText = 'THE WORLD REVOLVES AROUND ME, ME!'}
-                                                                    else if (randomText = 2){descText.innerText = 'METAMORPHOSIS!'}
-                                                                    else if (randomText = 3){descText.innerText = 'THE TRUE AND NEO CHAOS!'}
-                                                                    else if (randomText = 4){descText.innerText = 'HOW CAN YOU REFUSE, WHEN YOU ARE ALREADY PLAYING?'}
-                                                                    else if (randomText = 5){descText.innerText = 'ISNT IT SO LOVELY TO BE FREE?'}
-                                                                    else if (randomText = 6){descText.innerText = 'THE AIR CRACKLES WITH FREEDOM, FREEDOM!'}
-                                                                    else if (randomText = 7){descText.innerText = 'THESE CURTAINS ARE REALLY ON FIRE, FIRE!'}
-                                                                    else if (randomText = 8){descText.innerText = 'WHEN YOUR HP DROPS TO 0, YOU LOSE, LOSE!'} 
+                                                                    if (randomText === 0){descText.innerText = 'I CAN DO ANYTHING!';}
+                                                                    else if (randomText === 1){descText.innerText = 'THE WORLD REVOLVES AROUND ME, ME!'}
+                                                                    else if (randomText === 2){descText.innerText = 'METAMORPHOSIS!'}
+                                                                    else if (randomText === 3){descText.innerText = 'THE TRUE AND NEO CHAOS!'}
+                                                                    else if (randomText === 4){descText.innerText = 'HOW CAN YOU REFUSE, WHEN YOU ARE ALREADY PLAYING?'}
+                                                                    else if (randomText === 5){descText.innerText = 'ISNT IT SO LOVELY TO BE FREE?'}
+                                                                    else if (randomText === 6){descText.innerText = 'THE AIR CRACKLES WITH FREEDOM, FREEDOM!'}
+                                                                    else if (randomText === 7){descText.innerText = 'THESE CURTAINS ARE REALLY ON FIRE, FIRE!'}
+                                                                    else if (randomText === 8){descText.innerText = 'WHEN YOUR HP DROPS TO 0, YOU LOSE, LOSE!'} 
                                                                 }
         descText.style.fontSize = '14px';
         descText.style.textAlign = 'center';
