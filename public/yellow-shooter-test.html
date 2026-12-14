@@ -303,6 +303,7 @@ const upgrades = [
     { upgradeID: 43, desc: "+2 speed", name: "Treadmill Experienced", apply: () => { playerSpeed += 2;}},
     { upgradeID: 44, desc: "Improvements to ALL stats.", name: "Cheat Code", oneTime: true, apply:() => { playerSpeed += 1; playerDamage += 1; statBlockChance += 0.05; statCritChance += 0.05; upgradeChoices += 1; maxHealth += 1; playerHealth += 1; shotCooldown -= 50; bulletSpeed += 2; bulletSizeStat += 0.2; maxBullets += 2; statHealChance += 0.02;}},
     { upgradeID: 45, desc: "+2% chance on hit to heal 1 HP", name: "Vampiric Shots", apply:() => { statHealChance += 0.02;}},
+    { upgradeID: 46, desc: "You cannot see your upgrades anymore. Your stats change every wave. Good luck.", name: "CHAOS, CHAOS!", oneTime: true, apply:() => { chaosActive = true;}}
 ];
 
 const damageSound = new Audio('sounds/damage.mp3')
@@ -353,6 +354,7 @@ let allowPoisonShot = false;
 let allowAutoFire = true;
 let allowEndbringer = false;
 let allowPierce = false;
+let chaosActive = false;
 let endbringerSpawned = false;
 let perfectionActive = false;
 let waterGunActive = false;
@@ -868,7 +870,7 @@ function triggerUpgradesMenu(){
         reroll.appendChild(rerollHeader);
 
         let descText = document.createElement('div');
-        descText.innerText = `You have ${rerollAmount} rerolls left, you gain one every upgrade screen.`
+        if(!chaosActive){descText.innerText = `You have ${rerollAmount} rerolls left, you gain one every upgrade screen.`} else {descText.innerText = `WHATS THE POINT, POINT?!`}
         descText.style.fontSize = '14px';
         descText.style.textAlign = 'center';
         descText.style.lineHeight = '1.4';
@@ -913,7 +915,7 @@ function triggerUpgradesMenu(){
         card.style.lineHeight = '1.5';
 
         let nameHeader = document.createElement('div');
-        nameHeader.innerText = upgrade.name;
+        if (!chaosActive){nameHeader.innerText = upgrade.name;} else {nameHeader.innerText = 'CHAOS, CHAOS!'}
         nameHeader.style.fontSize = '20px';
         nameHeader.style.fontWeight = 'bold';
         nameHeader.style.marginBottom = '15px';
@@ -922,7 +924,7 @@ function triggerUpgradesMenu(){
         card.appendChild(nameHeader);
 
         let descText = document.createElement('div');
-        descText.innerText = upgrade.desc;
+        if (!chaosActive){descText.innerText = upgrade.desc;} else {descText.innerText = 'THE WORLD REVOLVES AROUND ME, ME!'}
         descText.style.fontSize = '14px';
         descText.style.textAlign = 'center';
         descText.style.lineHeight = '1.4';
@@ -951,7 +953,7 @@ function triggerUpgradesMenu(){
             overlay.remove();
             if (!soundMuted){upgradeSound.play();}
             upgradePaused = false;
-            
+
             if (currentWaveIndex < waveConfigurations.length) {
                 setTimeout(() => spawnWave(currentWaveIndex), 1000);
             } else {
@@ -1346,6 +1348,24 @@ function spawnWave(waveIndex) {
     setTimeout( function () {
         isInvincible = false;
     }, 1000);
+    if (chaosActive){
+        if(chaosActive){
+            let randomNum = Math.random() * (1.5 - 0.5) + 0.5;
+            playerDamage *= randomNum;
+        }
+        if(chaosActive){
+            let randomNum = Math.random() * (1.25 - 0.75) + 0.75;
+            playerSpeed *= randomNum;
+        }
+        if(chaosActive){
+            let randomNum = Math.random() * (1.25 - 0.75) + 0.75;
+            shotCooldown *= randomNum;
+        }
+        if(chaosActive){
+            let randomNum = Math.random() * (2 - 0.5) + 0.5;
+            maxBullets *= randomNum;
+        }
+    }
     
     for (let i = 0; i < currentWave.enemies.length; i++) {
         let group = currentWave.enemies[i];
