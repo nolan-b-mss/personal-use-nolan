@@ -909,6 +909,56 @@ function triggerUpgradesMenu(){
             triggerUpgradesMenu();
             }
         };
+    let pass = document.createElement('button');
+        
+        pass.style.display = 'flex';
+        pass.style.flexDirection = 'column';
+        pass.style.justifyContent = 'center';
+        pass.style.alignItems = 'center';
+        pass.style.width = '250px';
+        pass.style.padding = '25px 20px';
+        pass.style.backgroundColor = 'black';
+        pass.style.color = 'white';
+        pass.style.border = '2px solid yellow';
+        pass.style.fontFamily = "'DeterminationMono', monospace";
+        pass.style.cursor = 'pointer';
+        pass.style.lineHeight = '1.5';
+        pass.style.marginTop = '30px';
+
+        let passHeader = document.createElement('div');
+        passHeader.innerText = `Pass`
+        passHeader.style.fontSize = '20px';
+        passHeader.style.fontWeight = 'bold';
+        passHeader.style.marginBottom = '15px';
+        passHeader.style.color = 'yellow';
+        passHeader.style.fontFamily = "DeterminationMono"
+        pass.appendChild(passHeader);
+
+        let passText = document.createElement('div');
+        if(!chaosActive){descText.innerText = `You will not get an upgrade.`} else {descText.innerText = `HOW CAN YOU REFUSE, WHEN YOU ARE ALREADY PLAYING?`}
+        passText.style.fontSize = '14px';
+        passText.style.textAlign = 'center';
+        passText.style.lineHeight = '1.4';
+        pass.appendChild(passText);
+
+        pass.onmouseover = () => { 
+            pass.style.backgroundColor = 'yellow'; 
+            pass.style.color = 'black'; 
+            passHeader.style.color = 'black';
+            if (!soundMuted){
+                selectSound.currentTime = 0;
+                selectSound.play();
+            }
+        };
+        pass.onmouseout = () => { 
+            pass.style.backgroundColor = 'black'; 
+            pass.style.color = 'white'; 
+            passHeader.style.color = 'yellow'; 
+        };
+        pass.onclick = () => {
+            overlay.remove();
+            upgradePaused = false;
+        };
 
     randomChoices.forEach(upgrade => {
         let card = document.createElement('button');
@@ -935,16 +985,15 @@ function triggerUpgradesMenu(){
         card.appendChild(nameHeader);
 
         let descText = document.createElement('div');
-        if (!chaosActive){descText.innerText = upgrade.desc;} else {let randomText = Math.floor(Math.random() * 9);
+        if (!chaosActive){descText.innerText = upgrade.desc;} else {let randomText = Math.floor(Math.random() * 8);
                                                                     if (randomText === 0){descText.innerText = 'I CAN DO ANYTHING!';}
                                                                     else if (randomText === 1){descText.innerText = 'THE WORLD REVOLVES AROUND ME, ME!'}
                                                                     else if (randomText === 2){descText.innerText = 'METAMORPHOSIS!'}
                                                                     else if (randomText === 3){descText.innerText = 'THE TRUE AND NEO CHAOS!'}
-                                                                    else if (randomText === 4){descText.innerText = 'HOW CAN YOU REFUSE, WHEN YOU ARE ALREADY PLAYING?'}
-                                                                    else if (randomText === 5){descText.innerText = 'ISNT IT SO LOVELY TO BE FREE?'}
-                                                                    else if (randomText === 6){descText.innerText = 'THE AIR CRACKLES WITH FREEDOM, FREEDOM!'}
-                                                                    else if (randomText === 7){descText.innerText = 'THESE CURTAINS ARE REALLY ON FIRE, FIRE!'}
-                                                                    else if (randomText === 8){descText.innerText = 'WHEN YOUR HP DROPS TO 0, YOU LOSE, LOSE!'} 
+                                                                    else if (randomText === 4){descText.innerText = 'ISNT IT SO LOVELY TO BE FREE?'}
+                                                                    else if (randomText === 5){descText.innerText = 'THE AIR CRACKLES WITH FREEDOM, FREEDOM!'}
+                                                                    else if (randomText === 6){descText.innerText = 'THESE CURTAINS ARE REALLY ON FIRE, FIRE!'}
+                                                                    else if (randomText === 7){descText.innerText = 'WHEN YOUR HP DROPS TO 0, YOU LOSE, LOSE!'} 
                                                                 }
         descText.style.fontSize = '14px';
         descText.style.textAlign = 'center';
@@ -996,6 +1045,7 @@ function triggerUpgradesMenu(){
 
     overlay.appendChild(container);
     overlay.appendChild(reroll);
+    overlay.appendChild(pass);
     document.body.appendChild(overlay);
 }
 
@@ -1081,12 +1131,17 @@ function forcePlayerUpgrade(upgradeID) {
     }
 
     upgrade.apply();
+    if (upgrade.upgradeID == 47){
+        let randomSound = Math.floor(Math.random() * 2);
+        if (randomSound === 0){chaosByeBye.play();}
+        else if (randomSound === 1){chaosLaugh.play();}
+        }
     if (upgrade.oneTime) {
         claimedOneTimeUpgradeIDs.add(id);
     }
     totalUpgrades += 1;
     updateUI();
-    return `Applied upgrade ID ${id}, ${upgrade.name}.`;
+    return `Applied upgrade ID ${id}.`;
 }
 
 function shootPlayerBullet() {
