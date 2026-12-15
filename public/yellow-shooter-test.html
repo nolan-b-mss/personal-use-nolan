@@ -935,7 +935,7 @@ function triggerUpgradesMenu(){
         pass.appendChild(passHeader);
 
         let passText = document.createElement('div');
-        if(!chaosActive){descText.innerText = `You will not get an upgrade.`} else {descText.innerText = `HOW CAN YOU REFUSE, WHEN YOU ARE ALREADY PLAYING?`}
+        if(!chaosActive){passText.innerText = `You will not get an upgrade.`} else {passText.innerText = `HOW CAN YOU REFUSE, WHEN YOU ARE ALREADY PLAYING?`}
         passText.style.fontSize = '14px';
         passText.style.textAlign = 'center';
         passText.style.lineHeight = '1.4';
