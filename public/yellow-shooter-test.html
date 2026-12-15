@@ -378,6 +378,14 @@ const bigShotChargeTime = 1000;
 const claimedOneTimeUpgradeIDs = new Set();
 let omegaProgress = 0;
 let omegaActive = false;
+let chaosDmgMult = 1;
+let chaosSpdMult = 1;
+let chaosCldMult = 1;
+let chaosMxbMult = 1;
+let oldDamage = playerDamage;
+let oldSpeed = playerSpeed;
+let oldCooldown = shotCooldown;
+let oldMaxBullets = maxBullets;
 let playerHealth = 5;
 let maxHealth = 5;
 let playerSpeed = 3;
@@ -1453,22 +1461,34 @@ function spawnWave(waveIndex) {
         isInvincible = false;
     }, 1000);
     if (chaosActive){
+        playerDamage = oldDamage;
+        playerSpeed = oldSpeed;
+        shotCooldown = oldCooldown;
+        maxBullets = oldMaxBullets;
         if(chaosActive){
             let randomNum = Math.random() * (2 - 0.75) + 0.75;
-            playerDamage *= randomNum;
+            chaosDmgMult = randomNum
         }
         if(chaosActive){
             let randomNum = Math.random() * (1.2 - 0.9) + 0.9;
-            playerSpeed *= randomNum;
+            chaosSpdMult = randomNum
         }
         if(chaosActive){
             let randomNum = Math.random() * (1.25 - 0.75) + 0.75;
-            shotCooldown *= randomNum;
+            chaosCldMult = randomNum
         }
         if(chaosActive){
             let randomNum = Math.random() * (2 - 0.25) + 0.5;
-            maxBullets *= randomNum;
+            chaosMxbMult = randomNum
         }
+        oldDamage = playerDamage;
+        oldSpeed = playerSpeed;
+        oldCooldown = shotCooldown;
+        oldMaxBullets = maxBullets;
+        playerDamage *= chaosDmgMult;
+        playerSpeed *= chaosSpdMult;
+        shotCooldown *= chaosCldMult;
+        maxBullets *= chaosMxbMult;
         chaosMeta.play();
     }
     
