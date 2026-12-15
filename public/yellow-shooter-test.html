@@ -1141,7 +1141,7 @@ function forcePlayerUpgrade(upgradeID) {
     }
 
     upgrade.apply();
-    if (upgrade.upgradeID == 47){
+    if (upgrade.upgradeID == 46){
         let randomSound = Math.floor(Math.random() * 2);
         if (randomSound === 0){chaosByeBye.play();}
         else if (randomSound === 1){chaosLaugh.play();}
@@ -1443,7 +1443,6 @@ function spawnWave(waveIndex) {
         isInvincible = false;
     }, 1000);
     if (chaosActive){
-        chaosMeta.play();
         if(chaosActive){
             let randomNum = Math.random() * (2 - 0.75) + 0.75;
             playerDamage *= randomNum;
@@ -1460,6 +1459,7 @@ function spawnWave(waveIndex) {
             let randomNum = Math.random() * (2 - 0.25) + 0.5;
             maxBullets *= randomNum;
         }
+        chaosMeta.play();
     }
     
     for (let i = 0; i < currentWave.enemies.length; i++) {
