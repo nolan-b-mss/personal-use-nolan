@@ -584,7 +584,7 @@ function movement() {
         if (waterGunActive && playerDamage > 1){playerDamage = 1}
         if (waterGunActive && allowBigShot){!allowBigShot}
         if (waterGunActive){shotCooldown = 5}
-        if (omegaProgress = 6 && !omegaActive){omegaActive = true;}
+        if (omegaProgress === 6 && !omegaActive){omegaActive = true;}
         
         //enemy collision
         activeEnemies.forEach(enemy => {
@@ -1040,13 +1040,14 @@ function triggerUpgradesMenu(){
         card.onclick = () => {
             totalUpgrades += 1;
             upgrade.apply();
+            syncBaseStatsAfterUpgrade()
             if (upgrade.oneTime) {
                 claimedOneTimeUpgradeIDs.add(upgrade.upgradeID);
             }
             overlay.remove();
             if (!soundMuted){
                 if (!chaosActive){upgradeSound.play();}
-                if (upgrade.upgradeID == 47){
+                if (upgrade.upgradeID == 46){
                     let randomSound = Math.floor(Math.random() * 2);
                     if (randomSound === 0){chaosByeBye.play();}
                     else if (randomSound === 1){chaosLaugh.play();}
@@ -1159,6 +1160,7 @@ function forcePlayerUpgrade(upgradeID) {
     }
 
     upgrade.apply();
+    syncBaseStatsAfterUpgrade()
     if (upgrade.upgradeID == 46){
         let randomSound = Math.floor(Math.random() * 2);
         if (randomSound === 0){chaosByeBye.play();}
@@ -1460,37 +1462,22 @@ function spawnWave(waveIndex) {
     setTimeout( function () {
         isInvincible = false;
     }, 1000);
-    if (chaosActive){
-        playerDamage = oldDamage;
-        playerSpeed = oldSpeed;
-        shotCooldown = oldCooldown;
-        maxBullets = oldMaxBullets;
-        if(chaosActive){
-            let randomNum = Math.random() * (2 - 0.75) + 0.75;
-            chaosDmgMult = randomNum
-        }
-        if(chaosActive){
-            let randomNum = Math.random() * (1.2 - 0.9) + 0.9;
-            chaosSpdMult = randomNum
-        }
-        if(chaosActive){
-            let randomNum = Math.random() * (1.25 - 0.75) + 0.75;
-            chaosCldMult = randomNum
-        }
-        if(chaosActive){
-            let randomNum = Math.random() * (2 - 0.25) + 0.5;
-            chaosMxbMult = randomNum
-        }
-        oldDamage = playerDamage;
-        oldSpeed = playerSpeed;
-        oldCooldown = shotCooldown;
-        oldMaxBullets = maxBullets;
-        playerDamage *= chaosDmgMult;
-        playerSpeed *= chaosSpdMult;
-        shotCooldown *= chaosCldMult;
-        maxBullets *= chaosMxbMult;
+if (chaosActive) {
+    chaosDmgMult = Math.random() * (2 - 0.75) + 0.75; // min 0.75x, max 2x
+    chaosSpdMult = Math.random() * (1.2 - 0.9) + 0.9; // min 0.9x, max 1.2x
+    chaosCldMult = Math.random() * (1.25 - 0.75) + 0.75; //min 0.75x, max 1.25x
+    chaosMxbMult = Math.random() * (2 - 0.5) + 0.5; // min 0.5x, max 2x
+
+    playerDamage = oldDamage * chaosDmgMult;
+    playerSpeed = oldSpeed * chaosSpdMult;
+    shotCooldown = oldCooldown * chaosCldMult;
+    maxBullets = Math.max(1, Math.round(oldMaxBullets * chaosMxbMult));
+
+    if (!soundMuted) {
+        chaosMeta.currentTime = 0;
         chaosMeta.play();
     }
+}
     
     for (let i = 0; i < currentWave.enemies.length; i++) {
         let group = currentWave.enemies[i];
@@ -1857,6 +1844,21 @@ function clearEnemies(){
     activeEnemies = [];
 }
 
+function syncBaseStatsAfterUpgrade() {
+    // If Chaos is active, undo the current wave's Chaos multiplier first
+    // so we save the true upgraded base stat, then re-apply Chaos for this wave.
+    if (chaosActive) {
+        oldDamage = playerDamage / chaosDmgMult;
+        oldSpeed = playerSpeed / chaosSpdMult;
+        oldCooldown = shotCooldown / chaosCldMult;
+        oldMaxBullets = maxBullets / chaosMxbMult;
+    } else {
+        oldDamage = playerDamage;
+        oldSpeed = playerSpeed;
+        oldCooldown = shotCooldown;
+        oldMaxBullets = maxBullets;
+    }
+}
 function startGame() {
     if (gameRunning) return;
     gameRunning = true;
