@@ -958,6 +958,11 @@ function triggerUpgradesMenu(){
         pass.onclick = () => {
             overlay.remove();
             upgradePaused = false;
+            if (currentWaveIndex < waveConfigurations.length) {
+                setTimeout(() => spawnWave(currentWaveIndex), 1000);
+            } else {
+                gameRunning = false;
+            }
         };
 
     randomChoices.forEach(upgrade => {
@@ -1043,10 +1048,15 @@ function triggerUpgradesMenu(){
         
     });
 
-    overlay.appendChild(container);
-    overlay.appendChild(reroll);
-    overlay.appendChild(pass);
-    document.body.appendChild(overlay);
+    let actionRow = document.createElement('div');
+        actionRow.style.display = 'flex';
+        actionRow.style.gap = '20px';
+        actionRow.appendChild(reroll);
+        actionRow.appendChild(pass);
+
+        overlay.appendChild(container);
+        overlay.appendChild(actionRow);
+        document.body.appendChild(overlay);
 }
 
 myCursorX = -1;
