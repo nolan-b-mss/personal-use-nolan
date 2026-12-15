@@ -196,7 +196,7 @@ const enemyTypes = {
     tainted: {health: 500, speed: 2.5, damage: 1, size: 32, isPoisoned: false, name: 'Tainted', source: 'sprites/soul-08-tainted.png'},
     tarnished: {health: 750, speed: 0.25, damage: 1, size: 48, isPoisoned: false, name: 'Tarnished', source: 'sprites/soul-08-tarnished.png'},
     spore: {health: 100, speed: 2.5, damage: 1, size: 16, isPoisoned: false, name: 'Spore', source: 'sprites/soul-08-spore.png'},
-    reaver: {health: 10000, speed: 4, damage: 2, size: 120, isPoisoned: false, name: 'Reaver', source: 'sprites/soul-08.png'},
+    reaver: {health: 10000, speed: 4, damage: 3, size: 120, isPoisoned: false, name: 'Reaver', source: 'sprites/soul-08.png'},
 
     // should never appear in-game, with exceptions
     necromancer999: { health: 1e+9999, speed: 0.25, damage: 1, size: 64, isPoisoned: false, name: 'Necromancer?', source: 'sprites/soul-08-necromancer.png'},
@@ -318,6 +318,11 @@ const upgradeSound = new Audio('sounds/yellow-upgrade.mp3')
 const waveDoneSound = new Audio('sounds/yellow-wavedone.mp3')
 const endbringerSpawn = new Audio('sounds/snd_crowd_laugh.mp3')
 const blockSound = new Audio('sounds/yellow-block.mp3')
+const chaosAnything = new Audio('sounds/jevil_anything.mp3')
+const chaosByeBye = new Audio('sounds/jevil_byebye.mp3')
+const chaosChaos = new Audio('sounds/jevil_chaos.mp3')
+const chaosLaugh = new Audio('sounds/jevil_laugh.mp3')
+const chaosMeta = new Audio('sounds/jevil_metamorphosis.mp3')
 //random bs for some audios to go higher than 100%
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 const masterGain = audioCtx.createGain();
@@ -580,6 +585,11 @@ function movement() {
             shootSound.volume = 0.2;
             enemyDamageSound.volume = 0.2;
             waveDoneSound.volume = 0.2;
+            chaosAnything.volume = 0.2;
+            chaosByeBye.volume = 0.2;
+            chaosChaos.volume = 0.2;
+            chaosLaugh.volume = 0.2;
+            chaosMeta.volume = 0.2;
         }
 
         if(!gameRunning && !endbringerSpawned && allowEndbringer){
@@ -962,7 +972,15 @@ function triggerUpgradesMenu(){
                 claimedOneTimeUpgradeIDs.add(upgrade.upgradeID);
             }
             overlay.remove();
-            if (!soundMuted){upgradeSound.play();}
+            if (!soundMuted){
+                if (!chaosActive){upgradeSound.play();}
+                if (upgrade.upgradeID == 47){
+                    let randomSound = Math.floor(Math.random() * 2);
+                    if (randomSound === 0){chaosByeBye.play();}
+                    else if (randomSound === 1){chaosLaugh.play();}
+                }
+                else if (chaosActive){chaosAnything.play();}
+            }
             upgradePaused = false;
 
             if (currentWaveIndex < waveConfigurations.length) {
@@ -1360,6 +1378,7 @@ function spawnWave(waveIndex) {
         isInvincible = false;
     }, 1000);
     if (chaosActive){
+        chaosMeta.play();
         if(chaosActive){
             let randomNum = Math.random() * (2 - 0.75) + 0.75;
             playerDamage *= randomNum;
