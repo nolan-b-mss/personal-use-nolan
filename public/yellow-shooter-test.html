@@ -58,6 +58,10 @@ const assetsToPreload = [
     'sprites/soul-06-left.png',
     'sprites/soul-06-up.png',
     'sprites/soul-06-right.png',
+    'sprites/soul-rainbow-up.gif',
+    'sprites/soul-rainbow-left.gif',
+    'sprites/soul-rainbow-right.gif',
+    'sprites/soul-rainbow-down.gif',
     'sprites/big-shot-charge-empty.png',
     'sprites/big-shot-charge-low01.png',
     'sprites/big-shot-charge-low02.png',
@@ -296,15 +300,18 @@ const upgrades = [
     { upgradeID: 36, desc: "+1 Upgrade choice", name: "Steam Family Library", apply: () => {upgradeChoices+= 1;}},
     { upgradeID: 37, desc: "+10% Block Chance", name: "Armour", apply: () => { statBlockChance += 0.10;}},
     { upgradeID: 38, desc: "+1 damage, +0.5 speed, +1 upgrade choice", name: "Intelligent", apply: () => { playerDamage += 1; playerSpeed += 0.5; upgradeChoices += 1;}},
-    { upgradeID: 39, desc: "+2 Upgrade choices", name: "V.I.P.", oneTime: true, apply: () => { upgradeChoices += 2;}},
+    { upgradeID: 39, desc: "+2 Upgrade choices", name: "Purple's Blessing", oneTime: true, apply: () => { upgradeChoices += 2; omegaProgress += 1;}},
     { upgradeID: 40, desc: "+15% Block Chance", name: "Shielded", apply: () => { statBlockChance += 0.15;}},
     { upgradeID: 41, desc: "+4 max bullets", name: "Bullet Magnet", apply: () => { maxBullets += 4;}},
     { upgradeID: 42, desc: "/2 cooldown, x2 damage", name: "Dual Wield", apply: () => { maxBullets *= 2; shotCooldown /= 2; playerDamage *= 2;}},
-    { upgradeID: 43, desc: "+2 speed", name: "Treadmill Experienced", apply: () => { playerSpeed += 2;}},
+    { upgradeID: 43, desc: "+2 speed", name: "Blue's Blessing", apply: () => { playerSpeed += 2; omegaProgress += 1;}},
     { upgradeID: 44, desc: "Improvements to ALL stats.", name: "Cheat Code", oneTime: true, apply:() => { playerSpeed += 1; playerDamage += 1; statBlockChance += 0.05; statCritChance += 0.05; upgradeChoices += 1; maxHealth += 1; playerHealth += 1; shotCooldown -= 50; bulletSpeed += 2; bulletSizeStat += 0.2; maxBullets += 2; statHealChance += 0.02;}},
     { upgradeID: 45, desc: "+2% chance on hit to heal 1 HP", name: "Vampiric Shots", apply:() => { statHealChance += 0.02;}},
-    { upgradeID: 46, desc: "You cannot see your upgrades anymore. Your stats change every wave. Good luck.", name: "CHAOS, CHAOS!", oneTime: true, apply:() => { chaosActive = true;}},
-    { upgradeID: 47, desc: "+25% Block Chance", name: "Green's Blessing", oneTime: true, apply:() => { statBlockChance += 0.25;}},
+    { upgradeID: 46, desc: "Good luck.", name: "CHAOS, CHAOS!", oneTime: true, apply:() => { chaosActive = true;}},
+    { upgradeID: 47, desc: "+25% Block Chance", name: "Green's Blessing", oneTime: true, apply:() => { statBlockChance += 0.25; omegaProgress += 1;}},
+    { upgradeID: 48, desc: "+5 Health", name: "Red's Blessing", oneTime: true, apply:() => { maxHealth += 5; playerHealth += 5; omegaProgress += 1;}},
+    { upgradeID: 49, desc: "+5 Damage", name: "Orange's Blessing", oneTime: true, apply:() => {playerDamage += 5; omegaProgress += 1;}},
+    { upgradeID: 50, desc: "+10% Critical Chance", name: "Aqua's Blessing", oneTime: true, apply:() => {statCritChance += 0.10; omegaProgress += 1;}},
 ];
 
 const damageSound = new Audio('sounds/damage.mp3')
@@ -369,6 +376,8 @@ let isChargingBigShot = false;
 let chargeStartTime = 0;
 const bigShotChargeTime = 1000;
 const claimedOneTimeUpgradeIDs = new Set();
+let omegaProgress = 0;
+let omegaActive = false;
 let playerHealth = 5;
 let maxHealth = 5;
 let playerSpeed = 3;
@@ -567,6 +576,7 @@ function movement() {
         if (waterGunActive && playerDamage > 1){playerDamage = 1}
         if (waterGunActive && allowBigShot){!allowBigShot}
         if (waterGunActive){shotCooldown = 5}
+        if (omegaProgress = 6 && !omegaActive){omegaActive = true;}
         
         //enemy collision
         activeEnemies.forEach(enemy => {
@@ -610,39 +620,39 @@ function movement() {
 
 function rotatePlayer(){
     if (facing === "down"){
-        facing = "left"; 
-        playerElement.src = 'sprites/soul-06-left.png';
+        facing = "left";
+        if (omegaActive){playerElement.src = 'sprites/soul-rainbow-left.gif'} else {playerElement.src = 'sprites/soul-06-left.png';}
     }
     else if (facing === "left"){
         facing = "up";
-        playerElement.src = 'sprites/soul-06-up.png';
+        if (omegaActive){playerElement.src = 'sprites/soul-rainbow-up.gif'} else {playerElement.src = 'sprites/soul-06-up.png';}
     }
     else if (facing === "up"){
         facing = "right";
-        playerElement.src = 'sprites/soul-06-right.png';
+        if (omegaActive){playerElement.src = 'sprites/soul-rainbow-right.gif'} else {playerElement.src = 'sprites/soul-06-right.png';}
     }
     else if (facing === "right"){
         facing = "down";
-        playerElement.src = 'sprites/soul-06-down.png';
+        if (omegaActive){playerElement.src = 'sprites/soul-rainbow-down.gif'} else {playerElement.src = 'sprites/soul-06-down.png';}
     }
 }
 
 function otherRotatePlayer(){
     if (facing === "down"){
         facing = "right"; 
-        playerElement.src = 'sprites/soul-06-right.png';
+        if (omegaActive){playerElement.src = 'sprites/soul-rainbow-right.gif'} else {playerElement.src = 'sprites/soul-06-right.png';}
     }
     else if (facing === "right"){
         facing = "up";
-        playerElement.src = 'sprites/soul-06-up.png';
+        if (omegaActive){playerElement.src = 'sprites/soul-rainbow-up.gif'} else {playerElement.src = 'sprites/soul-06-up.png';}
     }
     else if (facing === "up"){
         facing = "left";
-        playerElement.src = 'sprites/soul-06-left.png';
+        if (omegaActive){playerElement.src = 'sprites/soul-rainbow-left.gif'} else {playerElement.src = 'sprites/soul-06-left.png';}
     }
     else if (facing === "left"){
         facing = "down";
-        playerElement.src = 'sprites/soul-06-down.png';
+        if (omegaActive){playerElement.src = 'sprites/soul-rainbow-down.gif'} else {playerElement.src = 'sprites/soul-06-down.png';}
     }
 }
     
