@@ -593,7 +593,7 @@ function movement() {
         }
 
         if(!gameRunning && !endbringerSpawned && allowEndbringer){
-            spawnEnemy(enemyTypes, 'endbringer'); 
+            spawnEnemy('endbringer'); 
             endbringerSpawned = true; 
             if(!soundMuted){endbringerSpawn.play();};
         }
