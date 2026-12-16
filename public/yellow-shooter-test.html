@@ -1008,16 +1008,7 @@ function triggerUpgradesMenu(){
         card.appendChild(nameHeader);
 
         let descText = document.createElement('div');
-        if (!chaosActive){descText.innerText = upgrade.desc;} else {let randomText = Math.floor(Math.random() * 8);
-                                                                    if (randomText === 0){descText.innerText = 'I CAN DO ANYTHING!';}
-                                                                    else if (randomText === 1){descText.innerText = 'THE WORLD REVOLVES AROUND ME, ME!'}
-                                                                    else if (randomText === 2){descText.innerText = 'METAMORPHOSIS!'}
-                                                                    else if (randomText === 3){descText.innerText = 'THE TRUE AND NEO CHAOS!'}
-                                                                    else if (randomText === 4){descText.innerText = 'ISNT IT SO LOVELY TO BE FREE?'}
-                                                                    else if (randomText === 5){descText.innerText = 'THE AIR CRACKLES WITH FREEDOM, FREEDOM!'}
-                                                                    else if (randomText === 6){descText.innerText = 'THESE CURTAINS ARE REALLY ON FIRE, FIRE!'}
-                                                                    else if (randomText === 7){descText.innerText = 'WHEN YOUR HP DROPS TO 0, YOU LOSE, LOSE!'} 
-                                                                }
+        descText.innerText = upgrade.desc;
         descText.style.fontSize = '14px';
         descText.style.textAlign = 'center';
         descText.style.lineHeight = '1.4';
