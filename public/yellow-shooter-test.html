@@ -718,7 +718,7 @@ Maximum Bullets: ${maxBullets}<br>
 Critical Chance: ${Math.round(visualCritChance)}%<br>
 Block Chance: ${Math.round(visualBlockChance)}%<br>
 Heal Chance: ${Math.round(visualHealChance)}%<br>
-Est. DPS: ${(playerDamage * 1000)/ shotCooldown}<br>
+Est. DPS: ${((playerDamage * 1000)/ shotCooldown).toFixed(2)}<br>
 <br>
 Controls<br>
 Pause = F<br>
