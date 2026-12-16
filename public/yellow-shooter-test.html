@@ -307,7 +307,7 @@ const upgrades = [
     { upgradeID: 43, desc: "+2 speed", name: "Blue's Blessing", apply: () => { playerSpeed += 2; omegaProgress += 1;}},
     { upgradeID: 44, desc: "Improvements to ALL stats.", name: "Cheat Code", oneTime: true, apply:() => { playerSpeed += 1; playerDamage += 1; statBlockChance += 0.05; statCritChance += 0.05; upgradeChoices += 1; maxHealth += 1; playerHealth += 1; shotCooldown -= 50; bulletSpeed += 2; bulletSizeStat += 0.2; maxBullets += 2; statHealChance += 0.02;}},
     { upgradeID: 45, desc: "+2% chance on hit to heal 1 HP", name: "Vampiric Shots", apply:() => { statHealChance += 0.02;}},
-    { upgradeID: 46, desc: "Good luck.", name: "CHAOS, CHAOS!", oneTime: true, apply:() => { chaosActive = true;}},
+    { upgradeID: 46, desc: "Your stats get modified each wave. Can be positive or negative.", name: "CHAOS, CHAOS!", oneTime: true, apply:() => { chaosActive = true;}},
     { upgradeID: 47, desc: "+25% Block Chance", name: "Green's Blessing", oneTime: true, apply:() => { statBlockChance += 0.25; omegaProgress += 1;}},
     { upgradeID: 48, desc: "+5 Health", name: "Red's Blessing", oneTime: true, apply:() => { maxHealth += 5; playerHealth += 5; omegaProgress += 1;}},
     { upgradeID: 49, desc: "+5 Damage", name: "Orange's Blessing", oneTime: true, apply:() => {playerDamage += 5; omegaProgress += 1;}},
@@ -709,11 +709,11 @@ function updateUI() {
 Stats<br>
 Wave ${currentWaveIndex}<br>
 Enemies left: ${activeEnemies.length}<br>
-Speed: ${playerSpeed}<br>
-Damage: ${playerDamage}<br>
+Speed: ${playerSpeed.toFixed(2)}<br>
+Damage: ${playerDamage.toFixed(2)}<br>
 Bullet Speed: ${Math.round(bulletSpeed)}<br>
 Bullet Size: ${Math.round(bulletSizeStat)}x<br>
-Bullet Cooldown: ${shotCooldown}ms<br>
+Bullet Cooldown: ${shotCooldown.toFixed(2)}ms<br>
 Maximum Bullets: ${maxBullets}<br>
 Critical Chance: ${Math.round(visualCritChance)}%<br>
 Block Chance: ${Math.round(visualBlockChance)}%<br>
@@ -812,14 +812,14 @@ function playerDeath(){
     let summary = document.createElement('div');
     summary.innerText = `
     Wave ${currentWaveIndex}
-    Speed: ${playerSpeed}
-    Damage: ${playerDamage}
+    Speed: ${playerSpeed.toFixed(2)}
+    Damage: ${playerDamage.toFixed(2)}
     Bullet Speed: ${bulletSpeed}
     Bullet Size: ${bulletSizeStat}x
     Maximum Bullets: ${maxBullets}
-    Bullet Cooldown: ${shotCooldown}
-    Damage Dealt: ${totalDamage}
-    Debuff Damage: ${totalDebuffDamage}
+    Bullet Cooldown: ${shotCooldown.toFixed(2)}
+    Damage Dealt: ${totalDamage.toFixed(2)}
+    Debuff Damage: ${totalDebuffDamage.toFixed(2)}
     Damage Taken: ${damageTaken}
     Critical Chance: ${visualCritChance}%
     Block Chance: ${visualBlockChance}%
@@ -899,7 +899,7 @@ function triggerUpgradesMenu(){
         reroll.appendChild(rerollHeader);
 
         let descText = document.createElement('div');
-        if(!chaosActive){descText.innerText = `You have ${rerollAmount} rerolls left, you gain one every upgrade screen.`} else {descText.innerText = `WHATS THE POINT, POINT?!`}
+        descText.innerText = `You have ${rerollAmount} rerolls left, you gain one every upgrade screen.`
         descText.style.fontSize = '14px';
         descText.style.textAlign = 'center';
         descText.style.lineHeight = '1.4';
@@ -953,7 +953,7 @@ function triggerUpgradesMenu(){
         pass.appendChild(passHeader);
 
         let passText = document.createElement('div');
-        if(!chaosActive){passText.innerText = `You will not get an upgrade.`} else {passText.innerText = `HOW CAN YOU REFUSE, WHEN YOU ARE ALREADY PLAYING?`}
+        passText.innerText = `You will not get an upgrade.`
         passText.style.fontSize = '14px';
         passText.style.textAlign = 'center';
         passText.style.lineHeight = '1.4';
@@ -999,7 +999,7 @@ function triggerUpgradesMenu(){
         card.style.lineHeight = '1.5';
 
         let nameHeader = document.createElement('div');
-        if (!chaosActive){nameHeader.innerText = upgrade.name;} else {nameHeader.innerText = 'CHAOS, CHAOS!'}
+        nameHeader.innerText = upgrade.name;
         nameHeader.style.fontSize = '20px';
         nameHeader.style.fontWeight = 'bold';
         nameHeader.style.marginBottom = '15px';
@@ -1038,12 +1038,7 @@ function triggerUpgradesMenu(){
             overlay.remove();
             if (!soundMuted){
                 if (!chaosActive){upgradeSound.play();}
-                if (upgrade.upgradeID == 46){
-                    let randomSound = Math.floor(Math.random() * 2);
-                    if (randomSound === 0){chaosByeBye.play();}
-                    else if (randomSound === 1){chaosLaugh.play();}
-                }
-                else if (chaosActive){chaosAnything.play();}
+                if (upgrade.upgradeID == 46){chaosAnything.play();}
             }
             upgradePaused = false;
 
@@ -1133,7 +1128,7 @@ function showEnemyInfo() {
     info.style.top = `${myCursorY + 12}px`;
 
     const enemyData = enemyTypes[enemy.type];
-    info.textContent = `${enemyData?.name ?? enemy.type}, ${enemy.health} HP`;
+    info.textContent = `${enemyData?.name ?? enemy.type}, ${enemy.health.toFixed(2)} HP`;
 }
 
 function forcePlayerUpgrade(upgradeID) {
@@ -1152,11 +1147,7 @@ function forcePlayerUpgrade(upgradeID) {
 
     upgrade.apply();
     syncBaseStatsAfterUpgrade()
-    if (upgrade.upgradeID == 46){
-        let randomSound = Math.floor(Math.random() * 2);
-        if (randomSound === 0){chaosByeBye.play();}
-        else if (randomSound === 1){chaosLaugh.play();}
-        }
+    if (!soundMuted){if (upgrade.upgradeID == 46){chaosAnything.play();}}
     if (upgrade.oneTime) {
         claimedOneTimeUpgradeIDs.add(id);
     }
